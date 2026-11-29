@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! Playing a track's notes at its temperament (interface 1.12's
-//! `Request::Perform`): each fretted note's pitch moved by its string's
-//! and fret's offset, in whole cents, on top of whatever bend, slide or
-//! vibrato it already has.
+//! Playing a track's notes at its temperament (`Request::Perform`): each
+//! fretted note's pitch moved by its string's and fret's offset, in whole
+//! cents, on top of whatever bend, slide or vibrato it already has.
 //!
 //! - Only fretted tracks change (the section shows for no other), and
 //!   only notes on a string of a staff with strings.
