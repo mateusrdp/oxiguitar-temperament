@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! The Track tab's section "Temperament", for fretted tracks: the mode,
-//! and for the realistic mode the kind of guitar it models. Drawn by
-//! `ui/temperament.slint` (plugin interface 1.16); this side sets its
-//! properties and changes the track's settings when a choice is made.
+//! The Track tab's section "Temperament", for fretted tracks: the mode, and
+//! for the realistic mode the kind of guitar it models. Drawn by
+//! `ui/temperament.slint`; this side sets its properties and changes the
+//! track's settings when a choice is made.
 
 use std::sync::Mutex;
 

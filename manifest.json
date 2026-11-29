@@ -1,5 +1,5 @@
 {
-  "interface": "2.0",
+  "interface": "3.0",
   "id": "oxiguitar.temperament",
   "name": "Temperament",
   "version": "0.4.0",
@@ -8,11 +8,8 @@
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/mateusrdp/oxiguitar-temperament",
   "performs": true,
-  "track_sections": [
-    { "id": "temperament", "title": "Temperament", "plays": ["fretted"] }
-  ],
   "ui": "ui/temperament.slint",
   "views": [
-    { "id": "temperament", "component": "TemperamentSection", "place": "track", "title": "Temperament" }
+    { "id": "temperament", "component": "TemperamentSection", "place": "track", "title": "Temperament", "plays": ["fretted"] }
   ]
 }
