@@ -24,7 +24,7 @@ Every [release](https://github.com/mateusrdp/oxiguitar-temperament/releases) hol
 
 ## Build and test
 
-Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK comes from OxiGuitar's repository by git commit (that of mateusrdp/oxiguitar#350, until OxiGuitar 0.24.0 tags it); nothing of OxiGuitar's is on crates.io.
+Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK comes from OxiGuitar's repository by git tag (`v0.24.0`); nothing of OxiGuitar's is on crates.io.
 
 ```sh
 cargo test          # unit tests (the models against their sources), the contract suite on the built .oxp file, and a track played through OxiGuitar's plugin host
