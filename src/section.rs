@@ -2,7 +2,9 @@
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
 //! The Track tab's section "Temperament", for fretted tracks: the mode, and
-//! for the realistic mode the kind of guitar it models. Drawn by
+//! for standard frets the kind of guitar it models. No caption or
+//! description (mateusrdp/oxiguitar#353): the section's title and the
+//! mode's name say it all. Drawn by
 //! `ui/temperament.slint`; this side sets its properties and changes the
 //! track's settings when a choice is made.
 
@@ -14,19 +16,6 @@ use oxiguitar_plugin::{Error, Host, TrackView, Ui, Value};
 use crate::SECTION;
 use crate::settings::{Mode, Track};
 use crate::strings::Kind;
-
-/// What each mode does, under the choice.
-fn about(mode: Mode) -> &'static str {
-    match mode {
-        Mode::Off => "Every note exactly in equal temperament, as written.",
-        Mode::Realistic => {
-            "Fretted notes go sharp as a real guitar's do: the string stretches when pressed, most near the nut."
-        }
-        Mode::Formula1 => {
-            "True Temperament frets in Thidell Formula 1: purer thirds in the common guitar keys."
-        }
-    }
-}
 
 /// The section's properties for a track whose settings are `settings`.
 pub fn properties(settings: &Map<String, Json>) -> Vec<(String, Value)> {
@@ -40,7 +29,6 @@ pub fn properties(settings: &Map<String, Json>) -> Vec<(String, Value)> {
             "mode".into(),
             Value::Number(Mode::ALL.iter().position(|m| m.0 == t.mode).unwrap_or(0) as f64),
         ),
-        ("about".into(), Value::String(about(t.mode).into())),
         ("realistic".into(), Value::Bool(t.mode == Mode::Realistic)),
         ("guitars".into(), names(&mut Kind::ALL.iter().map(|k| k.2))),
         (

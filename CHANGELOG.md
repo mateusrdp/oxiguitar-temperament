@@ -4,6 +4,10 @@ All notable changes to the temperament plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- **A shorter Temperament section** (mateusrdp/oxiguitar#353): the list has no "Tuning" caption and no description under it, and its modes are **Off**, **Standard Frets** and **True Temperament Frets** (they were "Off (equal temperament)", "Realistic guitar" and "True Temperament: Thidell Formula 1"). What each plays is unchanged, and saved songs keep their mode.
+
 ## [0.5.0] - 2026-11-29
 
 ### Changed
