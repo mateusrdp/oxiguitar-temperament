@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-// The Track tab's Temperament section (plugin interface 1.16): the mode,
-// what it does, and for the realistic mode the kind of guitar it models.
+// The Track tab's Temperament section: the mode, and for standard frets the
+// kind of guitar it models. No caption or description on the mode
+// (mateusrdp/oxiguitar#353).
 // The plugin sets every property (src/section.rs) and hears the choices.
 
 import { ComboBox } from "std-widgets.slint";
@@ -10,7 +11,6 @@ import { ComboBox } from "std-widgets.slint";
 export component TemperamentSection {
     in property <[string]> modes;
     in-out property <int> mode;
-    in property <string> about;
     in property <bool> realistic;
     in property <[string]> guitars;
     in-out property <int> guitar;
@@ -19,22 +19,10 @@ export component TemperamentSection {
 
     VerticalLayout {
         spacing: 6px;
-        HorizontalLayout {
-            spacing: 8px;
-            Text {
-                text: "Tuning";
-                vertical-alignment: center;
-            }
-            ComboBox {
-                model: root.modes;
-                current-index <=> root.mode;
-                selected => { root.mode-chosen(self.current-index); }
-            }
-        }
-        Text {
-            text: root.about;
-            wrap: word-wrap;
-            opacity: 0.7;
+        ComboBox {
+            model: root.modes;
+            current-index <=> root.mode;
+            selected => { root.mode-chosen(self.current-index); }
         }
         if root.realistic: HorizontalLayout {
             spacing: 8px;

@@ -49,7 +49,7 @@ A guitar's **intonation** setup (moving each saddle back a little, the screws at
 
 ![A chart of how far an electric guitar's fretted notes are from equal temperament, by fret: up to 11 cents sharp at the first fret on the low E, close to zero from the 7th to the 12th fret, and a few cents flat above](images/guitar-error.svg)
 
-This chart is what the plugin's **Realistic guitar** mode plays. The numbers come from its model of the string, described in [Architecture and strategy](how-it-works.md).
+This chart is what the plugin's **Standard Frets** mode plays. The numbers come from its model of the string, described in [Architecture and strategy](how-it-works.md).
 
 ## Perfect temperament
 
@@ -72,7 +72,7 @@ The curved frets fix two things at once:
 
 The open strings are tuned to match: E −2, A 0, D +2, G +4, B −1 and E −1 cents. Players tune them with a tuner that has Thidell presets; Peterson's strobe tuners do.
 
-The plugin's **True Temperament: Thidell Formula 1** mode plays the notes as a perfectly built True Temperament neck would: every fret exactly on its Formula 1 target.
+The plugin's **True Temperament Frets** mode plays the notes as a perfectly built True Temperament neck would: every fret exactly on its Formula 1 target.
 
 ## Who plays what
 
@@ -90,8 +90,8 @@ Equal temperament on the guitar is the norm, not a law of nature, and plenty of 
 
 | Mode | What you hear |
 | --- | --- |
-| **Off (equal temperament)** | Every note exactly in 12-TET, as every sound plugin plays it. The default. |
-| **Realistic guitar** | A real guitar's small errors: sharp near the nut, flat high up. Pick nylon, steel, electric or bass, or let the track's instrument decide. |
-| **True Temperament: Thidell Formula 1** | A perfect True Temperament neck: every fret on its Thidell Formula 1 target, open strings tuned to match. |
+| **Off** | Every note exactly in 12-TET, as every sound plugin plays it. The default. |
+| **Standard Frets** | A real guitar's small errors: sharp near the nut, flat high up. Pick nylon, steel, electric or bass, or let the track's instrument decide. |
+| **True Temperament Frets** | A perfect True Temperament neck: every fret on its Thidell Formula 1 target, open strings tuned to match. |
 
 The effect is subtle. It is a matter of taste and of curiosity more than of correction.

@@ -32,15 +32,13 @@ pub enum Mode {
 
 impl Mode {
     /// Every mode, in the order the section lists them, with its key in
-    /// the settings and its name.
+    /// the settings and its name. The names say which frets the guitar has
+    /// and nothing more (mateusrdp/oxiguitar#353: no descriptions in the
+    /// sidebar).
     pub const ALL: [(Mode, &'static str, &'static str); 3] = [
-        (Mode::Off, "off", "Off (equal temperament)"),
-        (Mode::Realistic, "realistic", "Realistic guitar"),
-        (
-            Mode::Formula1,
-            "formula-1",
-            "True Temperament: Thidell Formula 1",
-        ),
+        (Mode::Off, "off", "Off"),
+        (Mode::Realistic, "realistic", "Standard Frets"),
+        (Mode::Formula1, "formula-1", "True Temperament Frets"),
     ];
 
     /// Its key in the settings.

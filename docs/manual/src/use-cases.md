@@ -6,19 +6,19 @@
 2. Choose the **Track** tab on the right.
 3. Scroll down to the **Temperament** section. It only shows for fretted tracks: guitars, basses, banjo and sitar.
 
-![The OxiGuitar window with the Track tab open on the right and its Temperament section set to Realistic guitar](images/temperament-window.png)
+![The OxiGuitar window with the Track tab open on the right and its Temperament section set to Standard Frets](images/temperament-window.png)
 
-4. Open **Tuning** and pick one of the three modes:
+4. Open the list under the title and pick one of the three modes:
 
-![The Tuning list: Off (equal temperament), Realistic guitar, and True Temperament: Thidell Formula 1](images/temperament-menu.png)
+![The mode list: Off, Standard Frets and True Temperament Frets](images/temperament-menu.png)
 
 5. Press Play. The change applies the next time the song starts playing, and it is saved with the song.
 
 ## Hear a real guitar's intonation
 
-Pick **Realistic guitar**. A second list, **Guitar**, picks which kind of instrument is modelled:
+Pick **Standard Frets**. A second list, **Guitar**, picks which kind of instrument is modelled:
 
-![The Temperament section on Realistic guitar, with its Guitar list open: From the instrument, Nylon (classical), Steel (acoustic), Electric, Bass](images/temperament-guitar-menu.png)
+![The Temperament section on Standard Frets, with its Guitar list open: From the instrument, Nylon (classical), Steel (acoustic), Electric, Bass](images/temperament-guitar-menu.png)
 
 - **From the instrument**, the default, follows the track's instrument: a nylon-string guitar plays as nylon, an electric as electric, a bass as bass, anything else as steel.
 - **Nylon**, **Steel**, **Electric** or **Bass** force one, for example to hear an acoustic part as it would sound on an electric.
@@ -27,15 +27,15 @@ Fretted notes then come out a little sharp near the nut and a little flat high u
 
 ## Hear True Temperament frets
 
-Pick **True Temperament: Thidell Formula 1**:
+Pick **True Temperament Frets**:
 
-![The Temperament section set to True Temperament: Thidell Formula 1](images/temperament-tt.png)
+![The Temperament section set to True Temperament Frets](images/temperament-tt.png)
 
 Every note moves to its Thidell Formula 1 pitch, at most 4 cents from equal temperament, and the open strings are tuned to match. Major chords in the common guitar keys (E, A, D, G, C) ring a touch smoother. Hold a chord and compare it with **Off**.
 
 ## Go back to normal
 
-Pick **Off (equal temperament)**, the default. Every note plays exactly as written, as with any other sound plugin.
+Pick **Off**, the default. Every note plays exactly as written, as with any other sound plugin.
 
 ## Good to know
 
