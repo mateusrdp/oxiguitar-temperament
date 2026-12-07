@@ -2,11 +2,12 @@
   "interface": "3.0",
   "id": "oxiguitar.temperament",
   "name": "Temperament",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Fretted tracks play as a real guitar would, string stretching and all, or as True Temperament frets would; chosen per track in the Track tab.",
   "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/mateusrdp/oxiguitar-temperament",
+  "manual": "https://mateusrdp.github.io/oxiguitar-temperament/",
   "performs": true,
   "ui": "ui/temperament.slint",
   "views": [
