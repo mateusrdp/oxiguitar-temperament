@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "algorithm": "louvain",
-  "totalFiles": 40,
+  "totalFiles": 39,
   "totalBatches": 4,
   "exportsByPath": {
     "scripts/test-all.py": [
@@ -97,7 +97,7 @@
         {
           "path": ".github/workflows/ci.yml",
           "language": "yaml",
-          "sizeLines": 188,
+          "sizeLines": 174,
           "fileCategory": "infra"
         },
         {
@@ -133,7 +133,7 @@
         {
           "path": "CHANGELOG.md",
           "language": "markdown",
-          "sizeLines": 33,
+          "sizeLines": 61,
           "fileCategory": "docs"
         },
         {
@@ -145,13 +145,13 @@
         {
           "path": "CONTRIBUTING.md",
           "language": "markdown",
-          "sizeLines": 46,
+          "sizeLines": 24,
           "fileCategory": "docs"
         },
         {
           "path": "Cargo.toml",
           "language": "toml",
-          "sizeLines": 58,
+          "sizeLines": 56,
           "fileCategory": "config"
         },
         {
@@ -181,7 +181,7 @@
         {
           "path": "manifest.json",
           "language": "json",
-          "sizeLines": 18,
+          "sizeLines": 16,
           "fileCategory": "config"
         },
         {
@@ -288,7 +288,7 @@
         {
           "path": ".github/pull_request_template.md",
           "language": "markdown",
-          "sizeLines": 15,
+          "sizeLines": 14,
           "fileCategory": "docs"
         },
         {
@@ -310,12 +310,6 @@
           "fileCategory": "script"
         },
         {
-          "path": "scripts/check-dco.sh",
-          "language": "shell",
-          "sizeLines": 70,
-          "fileCategory": "script"
-        },
-        {
           "path": "scripts/test-all.py",
           "language": "python",
           "sizeLines": 1393,
@@ -330,25 +324,25 @@
         {
           "path": "src/lib.rs",
           "language": "rust",
-          "sizeLines": 72,
+          "sizeLines": 71,
           "fileCategory": "code"
         },
         {
           "path": "src/perform.rs",
           "language": "rust",
-          "sizeLines": 243,
+          "sizeLines": 242,
           "fileCategory": "code"
         },
         {
           "path": "src/section.rs",
           "language": "rust",
-          "sizeLines": 197,
+          "sizeLines": 185,
           "fileCategory": "code"
         },
         {
           "path": "src/settings.rs",
           "language": "rust",
-          "sizeLines": 130,
+          "sizeLines": 128,
           "fileCategory": "code"
         },
         {
@@ -378,7 +372,7 @@
         {
           "path": "ui/temperament.slint",
           "language": "slint",
-          "sizeLines": 52,
+          "sizeLines": 40,
           "fileCategory": "code"
         }
       ],
@@ -388,7 +382,6 @@
         "docs/design.md": [],
         "docs/manual/book.toml": [],
         "scripts/apt-install.sh": [],
-        "scripts/check-dco.sh": [],
         "scripts/test-all.py": [],
         "src/intonation.rs": [],
         "src/lib.rs": [],
