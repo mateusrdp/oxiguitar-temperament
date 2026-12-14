@@ -3,18 +3,19 @@
   "project": {
     "name": "oxiguitar-temperament",
     "languages": [
-      "rust",
-      "yaml",
+      "json",
       "markdown",
-      "toml",
-      "shell",
       "python",
-      "json"
+      "rust",
+      "shell",
+      "slint",
+      "toml",
+      "yaml"
     ],
     "frameworks": [],
     "description": "OxiGuitar's temperament plugin (temperament.oxp, id oxiguitar.temperament): a fretted track's notes play at the pitches a real guitar, or a True Temperament neck, would give them, chosen per track in the Track tab and kept in the song's .oxg file beside it. Three modes: Off (equal temperament, as every sound plugin plays); Standard Frets, where fretting a string stretches it and a stiff string plays sharper the shorter it is, modelled on a nylon, steel, electric or bass guitar set up with the 12th fret an exact octave (the models of Varieschi and Gower and of Anderson and Beausoleil, in our own code, no other library); and True Temperament Frets, Thidell Formula 1's published offsets and open-string tuning. Bends, slides and vibrato keep their shape — the note's whole pitch curve moves by the offset of the fret it starts at. It changes only what you hear: the score, the tablature and the saved file stay as written, and it uploads and downloads nothing.",
-    "analyzedAt": "2026-12-12T17:16:51.000Z",
-    "gitCommitHash": "f33446c763616f78527a5e472c84ae03e4f0ef5a"
+    "analyzedAt": "2026-12-14T13:03:50.863Z",
+    "gitCommitHash": "086ab1eb454010777dd5f956873747e10ef85406"
   },
   "nodes": [
     {
@@ -138,19 +139,6 @@
         "config"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "name": "CHANGELOG.md",
-      "type": "document",
-      "filePath": "CHANGELOG.md",
-      "summary": "The plugin's changelog, Keep a Changelog format: 0.1.0's first release (the three modes), the Slint section, the .oxp tar file, the interface 2.0 and 3.0 moves, the shorter section (0.5.1), the manifest's manual key (0.5.2, SDK v0.29.0) and an [Unreleased] security note on serde_json.",
-      "tags": [
-        "changelog",
-        "docs",
-        "markdown"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "document:CLAUDE.md",
@@ -1329,6 +1317,19 @@
         "open-strings"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "The plugin's changelog, Keep a Changelog format: 0.1.0's first release (the three modes), the Slint section, the .oxp tar file, the interface 2.0 and 3.0 moves, the shorter section (0.5.1), the manifest's manual key (0.5.2, SDK v0.29.0) and an [Unreleased] section with security notes on serde_json and the yanked serde 1.0.229.",
+      "tags": [
+        "changelog",
+        "docs",
+        "markdown"
+      ],
+      "complexity": "moderate"
     }
   ],
   "edges": [
@@ -1400,42 +1401,42 @@
       "target": "config:Cargo.toml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "document:README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "file:scripts/test-all.py",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "pipeline:.github/workflows/ci.yml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CONTRIBUTING.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CONTRIBUTING.md",
@@ -1449,14 +1450,14 @@
       "target": "document:CONTRIBUTING.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:README.md",
       "target": "document:docs/design.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:README.md",
@@ -1477,91 +1478,91 @@
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/README.md",
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/credits.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/install.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/requirements.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/credits.md",
       "target": "file:src/intonation.rs",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/credits.md",
       "target": "file:src/true_temperament.rs",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
@@ -1589,21 +1590,21 @@
       "target": "document:docs/design.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
@@ -1631,7 +1632,7 @@
       "target": "file:src/section.rs",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
@@ -1652,14 +1653,14 @@
       "target": "file:ui/temperament.slint",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
@@ -1688,13 +1689,6 @@
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "document:.github/pull_request_template.md",
-      "target": "document:CHANGELOG.md",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
     },
     {
       "source": "document:docs/design.md",
@@ -1729,196 +1723,196 @@
       "target": "function:scripts/apt-install.sh:rotate_mirrors",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:watched_apt",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Cargo",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Out",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:build_plugin_files",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cache_dir",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cargo_with_progress",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:check_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:corpus_through_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:describe_corpus",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:env_info",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:fetch_readers",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:info_text",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:latest_core_tag",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:main",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:pack_plugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:parse_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:plugin_names",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:prepare_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_capture",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_contract",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_setup",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_stage",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:stream",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:tail",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:this_os",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:write_summary",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
       "target": "class:src/intonation.rs:Guitar",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
@@ -1932,7 +1926,7 @@
       "target": "class:src/intonation.rs:StringSpec",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
@@ -1946,7 +1940,7 @@
       "target": "class:src/intonation.rs:Tuned",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
@@ -1960,21 +1954,21 @@
       "target": "function:src/intonation.rs:compensated",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
       "target": "function:src/intonation.rs:error_with",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
       "target": "function:src/intonation.rs:tuned",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/intonation.rs",
@@ -1988,7 +1982,7 @@
       "target": "class:src/lib.rs:TemperamentPlugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -1996,48 +1990,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/intonation.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/perform.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/section.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/settings.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/strings.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/true_temperament.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
@@ -2048,31 +2000,10 @@
     },
     {
       "source": "file:src/perform.rs",
-      "target": "file:src/intonation.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/perform.rs",
-      "target": "file:src/settings.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/perform.rs",
-      "target": "file:src/true_temperament.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/perform.rs",
       "target": "function:src/perform.rs:perform",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/perform.rs",
@@ -2086,7 +2017,7 @@
       "target": "class:src/section.rs:Section",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/section.rs",
@@ -2094,41 +2025,20 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/section.rs",
-      "target": "file:src/lib.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/section.rs",
-      "target": "file:src/settings.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/section.rs",
-      "target": "file:src/strings.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/section.rs",
       "target": "function:src/section.rs:callback",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/section.rs",
       "target": "function:src/section.rs:change",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/section.rs",
@@ -2142,7 +2052,7 @@
       "target": "function:src/section.rs:properties",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/section.rs",
@@ -2156,14 +2066,14 @@
       "target": "function:src/section.rs:shown",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/settings.rs",
       "target": "class:src/settings.rs:Mode",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/settings.rs",
@@ -2177,7 +2087,7 @@
       "target": "class:src/settings.rs:Track",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/settings.rs",
@@ -2185,76 +2095,165 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "class:src/strings.rs:Kind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "class:src/strings.rs:Kind",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:guitar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:guitar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:of_program",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:of_program",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/true_temperament.rs",
+      "target": "function:src/true_temperament.rs:formula_1_open",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/true_temperament.rs",
+      "target": "function:src/true_temperament.rs:formula_1_open",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/intonation.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/perform.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/section.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/strings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/true_temperament.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "file:src/intonation.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "file:src/strings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     },
     {
       "source": "file:src/settings.rs",
       "target": "file:src/strings.rs",
       "type": "imports",
       "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "class:src/strings.rs:Kind",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "class:src/strings.rs:Kind",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     },
     {
       "source": "file:src/strings.rs",
       "target": "file:src/intonation.rs",
       "type": "imports",
       "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "function:src/strings.rs:guitar",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "function:src/strings.rs:guitar",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "function:src/strings.rs:of_program",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/strings.rs",
-      "target": "function:src/strings.rs:of_program",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/true_temperament.rs",
-      "target": "function:src/true_temperament.rs:formula_1_open",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/true_temperament.rs",
-      "target": "function:src/true_temperament.rs:formula_1_open",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
