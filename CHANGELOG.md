@@ -4,6 +4,8 @@ All notable changes to the temperament plugin. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-20
+
 ### Changed
 
 - **OxiGuitar's SDK v0.29.3** (from v0.29.0), and the manifest asks for plugin interface 3.3 (from 3.0). The README and the manual's Requirements say OxiGuitar 0.29 or later, without the notes on what older releases of the plugin needed; the Cargo.toml comments no longer tell the SDK's history. Dependencies updated in Cargo.lock.
