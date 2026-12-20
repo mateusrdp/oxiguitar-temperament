@@ -2,846 +2,2444 @@
   "version": "1.0.0",
   "project": {
     "name": "oxiguitar-temperament",
-    "description": "Just intonation and microtonal temperament plugin for OxiGuitar.",
     "languages": [
+      "json",
+      "markdown",
+      "python",
       "rust",
+      "shell",
       "slint",
-      "yaml",
       "toml",
-      "markdown"
+      "yaml"
     ],
-    "frameworks": [
-      "Slint"
-    ],
-    "analyzedAt": "2026-11-26T22:00:00.000Z",
-    "analyzedCommit": "32200992c166ac01df3dbb516cde9180234713f0"
+    "frameworks": [],
+    "description": "OxiGuitar's temperament plugin (temperament.oxp, id oxiguitar.temperament): a fretted track's notes play at the pitches a real guitar, or a True Temperament neck, would give them, chosen per track in the Track tab and kept in the song's .oxg file beside it. Three modes: Off (equal temperament, as every sound plugin plays); Standard Frets, where fretting a string stretches it and a stiff string plays sharper the shorter it is, modelled on a nylon, steel, electric or bass guitar set up with the 12th fret an exact octave (the models of Varieschi and Gower and of Anderson and Beausoleil, in our own code, no other library); and True Temperament Frets, Thidell Formula 1's published offsets and open-string tuning. Bends, slides and vibrato keep their shape — the note's whole pitch curve moves by the offset of the fret it starts at. It changes only what you hear: the score, the tablature and the saved file stay as written, and it uploads and downloads nothing.",
+    "analyzedAt": "2026-12-14T13:03:50.863Z",
+    "gitCommitHash": "086ab1eb454010777dd5f956873747e10ef85406"
   },
   "nodes": [
     {
-      "id": "file:.github/workflows/ci.yml",
-      "type": "file",
-      "name": "CI workflow",
-      "summary": "Main CI pipeline: formatting, linting (clippy on MSRV), tests on 6 platforms (Linux x86_64/ARM64, Windows x86_64/ARM64, macOS), dependency/license audit (cargo-deny), DCO sign-off check, and a ci-success aggregator job. Uses scripts/apt-install.sh for resilient package installation on slow mirrors.",
+      "id": "pipeline:.github/workflows/ci.yml",
+      "name": "ci.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "CI on push and pull requests: a presence check for Cargo.toml, then rustfmt, clippy, the test matrix (cargo test over the workspace plus the Features page check through scripts/test-all.py --features-only) and cargo-deny, summed up by the ci-success check that makes it required. System packages come from scripts/apt-install.sh (none needed here).",
       "tags": [
         "ci",
-        "workflow",
         "github-actions",
-        "testing",
-        "linting"
+        "yaml"
       ],
-      "complexity": "moderate",
-      "filePath": ".github/workflows/ci.yml"
+      "complexity": "moderate"
     },
     {
-      "id": "file:.github/workflows/docs.yml",
-      "type": "file",
-      "name": "Docs workflow",
-      "summary": "Builds the mdBook manual on pushes to main and PRs touching docs/manual/. Installs a pinned mdBook binary, builds the manual, checks internal links for broken references, and deploys to GitHub Pages via actions/deploy-pages.",
+      "id": "pipeline:.github/workflows/docs.yml",
+      "name": "docs.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "Builds the mdBook manual (docs/manual, pinned mdbook version, fails on any warning) and deploys it to GitHub Pages, so a pull request's pages show up before the merge.",
       "tags": [
         "ci",
-        "workflow",
-        "github-actions",
         "docs",
-        "deployment"
+        "mdbook",
+        "github-pages",
+        "yaml"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/docs.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/workflows/publish.yml",
-      "type": "file",
-      "name": "Publish workflow",
-      "summary": "Triggers on release published events or manual dispatch. Delegates to oxiguitar-packages' reusable plugin-publish.yml workflow to notify package repositories (Debian/Ubuntu, Fedora, Flatpak, winget) when a new release is available.",
+      "id": "pipeline:.github/workflows/publish.yml",
+      "name": "publish.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/publish.yml",
+      "summary": "Publishing: delegates to oxiguitar-packages' reusable workflow plugin-publish.yml, which publishes the draft release a v* tag made. Publishing the draft is what starts it.",
       "tags": [
         "ci",
-        "workflow",
-        "github-actions",
-        "publishing"
+        "release",
+        "reusable-workflow",
+        "yaml"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/publish.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/workflows/release.yml",
-      "type": "file",
-      "name": "Release workflow",
-      "summary": "Runs oxiguitar-packages' reusable plugin-release.yml on PRs, pushes to develop/main, and v* tags. Builds plugin files for 6 targets (Linux x86_64/ARM64, Windows x86_64/ARM64, macOS universal) via build-oxp.sh, producing zips, .deb, .rpm, Windows installer, and macOS .pkg.",
+      "id": "pipeline:.github/workflows/release.yml",
+      "name": "release.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Test builds and releases: delegates to oxiguitar-packages' reusable workflow plugin-release.yml, which runs build-oxp.sh on Linux (x86_64, ARM64), Windows (x86_64, ARM64) and macOS and makes a zip per target, a .deb, an .rpm, a per-user Windows installer, a macOS .pkg and SHA256SUMS. On a pull request or a push to develop or main the files stay under the run for 14 days as ~dev test builds; a pushed v* tag makes a draft release holding all of it.",
       "tags": [
         "ci",
-        "workflow",
-        "github-actions",
-        "release"
+        "release",
+        "reusable-workflow",
+        "yaml"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/release.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:CHANGELOG.md",
-      "type": "file",
-      "name": "Changelog",
-      "summary": "Keeps a Changelog format changelog tracking all notable changes. Covers versions 0.1.0 (initial release with three temperament modes), 0.2.0 (tar archive plugin format, test-all.py runner, improved manual), and 0.3.0 (Slint UI integration, plugin interface 1.16).",
+      "id": "config:Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "Cargo.toml",
+      "summary": "The crate manifest: oxiguitar-temperament-plugin 0.5.2, edition 2024, rust-version 1.99, GPL-3.0-or-later, publish = false. The SDK and the test kit are git dependencies on OxiGuitar's v0.29.0 tag (the comment still says v0.25.0); an oxp feature makes the cdylib build-oxp.sh packs; lints deny unsafe and warn on missing docs; its own workspace.",
       "tags": [
-        "docs",
-        "changelog",
-        "versioning"
+        "cargo",
+        "manifest",
+        "rust"
       ],
-      "complexity": "simple",
-      "filePath": "CHANGELOG.md"
+      "complexity": "moderate"
     },
     {
-      "id": "file:CLAUDE.md",
-      "type": "file",
-      "name": "Claude working instructions",
-      "summary": "Standing rules for working on this repository with Claude: library usage policy, no telemetry/uploads, no emojis/signatures, branch strategy (develop/main), rust-version management, DCO sign-off rules, test-all.py requirements, and PR workflow via the REST API.",
+      "id": "config:clippy.toml",
+      "name": "clippy.toml",
+      "type": "config",
+      "filePath": "clippy.toml",
+      "summary": "Clippy's configuration: msrv 1.99, and unwrap, expect, panic and indexing allowed in tests.",
       "tags": [
-        "docs",
-        "claude",
-        "procedural"
+        "clippy",
+        "lint",
+        "config"
       ],
-      "complexity": "simple",
-      "filePath": "CLAUDE.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:CONTRIBUTING.md",
-      "type": "file",
-      "name": "Contributing guide",
-      "summary": "Contribution guidelines for the repository: branch strategy (develop as default, main for releases), squash-merge workflow, CI requirements, test expectations (every feature needs a row on the Features page), and DCO sign-off process with special handling for bot commits.",
+      "id": "config:deny.toml",
+      "name": "deny.toml",
+      "type": "config",
+      "filePath": "deny.toml",
+      "summary": "cargo-deny's policy: the six shipped targets, yanked crates denied, the GPL-3.0-compatible licence allow-list, multiple versions warned, wildcards denied, unknown registries and git sources denied, and OxiGuitar's repository allowed as a git source.",
       "tags": [
-        "docs",
+        "cargo-deny",
+        "licenses",
+        "security",
+        "config"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:manifest.json",
+      "name": "manifest.json",
+      "type": "config",
+      "filePath": "manifest.json",
+      "summary": "The plugin's manifest: id oxiguitar.temperament, version 0.5.2, interface 3.0, performs true, ui/temperament.slint, and one view — TemperamentSection at place track, titled Temperament, for fretted tracks — plus the manual's address the AI assistant reads.",
+      "tags": [
+        "manifest",
+        "plugin",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "name": "rustfmt.toml",
+      "type": "config",
+      "filePath": "rustfmt.toml",
+      "summary": "rustfmt's configuration: edition 2024.",
+      "tags": [
+        "rustfmt",
+        "format",
+        "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "name": "CLAUDE.md",
+      "type": "document",
+      "filePath": "CLAUDE.md",
+      "summary": "The agent's standing rules for this repository: libraries exactly as published, no corpus commits, no telemetry, README kept up to date, PRs stacked and opened through the REST API, rust-version 1.99 for nested builds, features tested with a Features-page row in the same PR, and this repository's branch model (develop, main, v* tags).",
+      "tags": [
+        "agents",
+        "rules",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "type": "document",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to contribute: branch from develop, open the PR against it, squash merges, CI green with ci-success as the sum; every feature comes with tests and a row on the manual's Features page, and scripts/test-all.py must pass before the PR.",
+      "tags": [
         "contributing",
-        "procedural"
-      ],
-      "complexity": "simple",
-      "filePath": "CONTRIBUTING.md"
-    },
-    {
-      "id": "file:Cargo.toml",
-      "type": "file",
-      "name": "Cargo manifest",
-      "summary": "Rust package manifest for oxiguitar-temperament-plugin v0.3.0, edition 2024, MSRV 1.99. Single dependency on oxiguitar-plugin v0.23.0 (git tag). Dev dependencies on oxiguitar-plugin-test and oxiguitar-host for the contract suite. Configures lints (deny unsafe, warn missing_docs), release profile (thin LTO, codegen-units=1, strip symbols), and an empty workspace.",
-      "tags": [
-        "config",
-        "rust",
-        "dependencies",
-        "build"
-      ],
-      "complexity": "simple",
-      "filePath": "Cargo.toml"
-    },
-    {
-      "id": "file:README.md",
-      "type": "file",
-      "name": "Project README",
-      "summary": "Project overview describing the temperament plugin: three modes (Off, Realistic guitar, True Temperament: Thidell Formula 1), per-track settings saved in .oxg sidecar files, pitch curve modification without score changes. Includes manual link, install instructions, build/test commands, credits, and GPL-3.0-or-later license.",
-      "tags": [
         "docs",
-        "readme",
-        "overview"
+        "markdown"
       ],
-      "complexity": "simple",
-      "filePath": "README.md"
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "README.md",
+      "summary": "The repository's front page: what the plugin does in plain words (fretted tracks play as a real guitar or a True Temperament neck would), the three modes and the Guitar list, that only what you hear changes, the manual and install pointers, the build and test commands, credits and licence. Its Build section still names SDK tag v0.25.0 while Cargo.toml is at v0.29.0.",
+      "tags": [
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "complexity": "moderate"
     },
     {
       "id": "file:build-oxp.sh",
+      "name": "build-oxp.sh",
       "type": "file",
-      "name": "Plugin build script",
-      "summary": "Builds the plugin .oxp file for the current system: cross-compiles for macOS universal (lipo), builds .dll for Windows and .so for Linux. Packs manifest.json and the dynamic library into a tar archive (plugin.so/dll/dylib). Output goes to dist/ with naming convention temperament-VERSION-SYSTEM-ARCH.oxp.",
+      "filePath": "build-oxp.sh",
+      "summary": "Builds this system's release file, dist/temperament-VERSION-SYSTEM-ARCH.oxp: cargo rustc --locked --release --features oxp --crate-type cdylib, then packs manifest.json first, the library as plugin.so/.dll/.dylib second, and the ui and assets folders beside them, as an uncompressed tar. On macOS it builds both processors and joins them with lipo; release.yml runs it on each system.",
       "tags": [
-        "script",
         "build",
-        "release"
+        "shell",
+        "oxp"
       ],
-      "complexity": "simple",
-      "filePath": "build-oxp.sh"
+      "complexity": "moderate"
     },
     {
-      "id": "file:clippy.toml",
-      "type": "file",
-      "name": "Clippy configuration",
-      "summary": "Clippy linter settings: MSRV 1.99, allows unwrap/expect/panic/indexing-slicing in tests only.",
+      "id": "document:docs/manual/src/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's front page: what a cent is, pure intervals and why fixed frets can't have them, equal temperament (12-TET) and what it costs, how a real guitar's stretching and stiffness move fretted notes off, Thidell Formula 1 and True Temperament's curved frets, who plays what, and the three modes in short, with pictures.",
       "tags": [
-        "config",
-        "linting",
-        "clippy"
-      ],
-      "complexity": "simple",
-      "filePath": "clippy.toml"
-    },
-    {
-      "id": "file:deny.toml",
-      "type": "file",
-      "name": "Cargo deny configuration",
-      "summary": "cargo-deny configuration for license compliance and security: targets all 6 build targets, allows GPL-3.0, MIT, Apache-2.0, BSD, ISC, Zlib, Unicode, BSL, CC0, OFL licenses, denies unknown registries and git sources, warns on multiple versions, denies wildcards. Only allows crates.io and mateusrdp/oxiguitar git.",
-      "tags": [
-        "config",
-        "security",
-        "licensing"
-      ],
-      "complexity": "simple",
-      "filePath": "deny.toml"
-    },
-    {
-      "id": "file:manifest.json",
-      "type": "file",
-      "name": "Plugin manifest",
-      "summary": "OxiGuitar plugin manifest declaring interface 1.16, id oxiguitar.temperament, name Temperament v0.3.0. Declares performs capability, a track section (temperament, plays on fretted instruments), a Slint UI component (TemperamentSection), and the UI view placement in the track tab.",
-      "tags": [
-        "config",
-        "plugin",
-        "manifest"
-      ],
-      "complexity": "simple",
-      "filePath": "manifest.json"
-    },
-    {
-      "id": "file:rustfmt.toml",
-      "type": "file",
-      "name": "Rust formatter configuration",
-      "summary": "Rustfmt settings: edition 2024, max width 100, uses field init shorthand.",
-      "tags": [
-        "config",
-        "formatting",
-        "rustfmt"
-      ],
-      "complexity": "simple",
-      "filePath": "rustfmt.toml"
-    },
-    {
-      "id": "file:docs/manual/src/README.md",
-      "type": "file",
-      "name": "Manual home page",
-      "summary": "Main manual page explaining the temperament plugin's purpose: why real guitars don't play exact pitches (stretching, stiffness), what cents are, pure intervals vs equal temperament, why equal temperament works, guitar intonation errors, Perfect temperament as a future direction, True Temperament/Thidell Formula 1 explanation, notable users, and a summary table of the three modes.",
-      "tags": [
-        "docs",
         "manual",
-        "overview",
-        "music-theory"
-      ],
-      "complexity": "moderate",
-      "filePath": "docs/manual/src/README.md"
-    },
-    {
-      "id": "file:docs/manual/src/SUMMARY.md",
-      "type": "file",
-      "name": "Manual table of contents",
-      "summary": "mdBook summary file listing all manual sections: home, how to use it, architecture and strategy, requirements, installation, features and tests, testing guide, and credits.",
-      "tags": [
-        "docs",
-        "manual",
-        "navigation"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/SUMMARY.md"
-    },
-    {
-      "id": "file:docs/manual/src/credits.md",
-      "type": "file",
-      "name": "Credits page",
-      "summary": "Acknowledgments page listing code dependencies (OxiGuitar SDK, Rust), research sources (Varieschi & Gower, Anderson & Beausoleil, Thidell Formula 1, D'Addario tension charts), tools (mdBook, cargo-deny), and thanks to Anders Thidell, Paul Guy, and the physics community.",
-      "tags": [
-        "docs",
-        "manual",
-        "credits"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/credits.md"
-    },
-    {
-      "id": "file:docs/manual/src/features.md",
-      "type": "file",
-      "name": "Features page",
-      "summary": "Features table mapping each plugin feature to its tests: Off by default, Realistic guitar, Four guitars or track's own, True Temperament Thidell Formula 1, bends/slides/vibrato shape preservation, open strings/harmonics/dead notes handling, fretted tracks only, the Temperament UI section, through OxiGuitar's player, and a working plugin file. CI validates every feature names at least one existing test.",
-      "tags": [
-        "docs",
-        "manual",
-        "features",
-        "testing"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/features.md"
-    },
-    {
-      "id": "file:docs/manual/src/how-it-works.md",
-      "type": "file",
-      "name": "Architecture and strategy",
-      "summary": "Technical architecture document: how the plugin fits as a performer in OxiGuitar, the realistic guitar model (straight-line string segments, saddle compensation, two published papers), True Temperament implementation, current limitations (one finger pressure, slides ignore passing frets, whole cents only, four presets, no nut compensation, frets above 24th, bass uses same table), what's left out on purpose, and where community help is wanted.",
-      "tags": [
-        "docs",
-        "manual",
-        "architecture",
-        "design"
-      ],
-      "complexity": "moderate",
-      "filePath": "docs/manual/src/how-it-works.md"
-    },
-    {
-      "id": "file:docs/manual/src/install.md",
-      "type": "file",
-      "name": "Installation guide",
-      "summary": "Installation instructions: release downloads (zip per system, .deb, .rpm, Flatpak, Windows installer, macOS .pkg), manual copy instructions with platform-specific plugin folders, macOS quarantine removal, Linux package manager setup (Debian/Ubuntu APT, Fedora DNF), and Flatpak extension configuration.",
-      "tags": [
-        "docs",
-        "manual",
-        "installation"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/install.md"
-    },
-    {
-      "id": "file:docs/manual/src/requirements.md",
-      "type": "file",
-      "name": "Requirements and assumptions",
-      "summary": "System requirements: OxiGuitar 0.23.0+ (plugin interface 1.16), a sound plugin playing each string on its own pitch (MIDI plugin), Windows/macOS/Linux support. Assumptions: guitar set up with 12th fret exact octave, whole cents are sufficient, slides ignore passing frets.",
-      "tags": [
-        "docs",
-        "manual",
-        "requirements"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/requirements.md"
-    },
-    {
-      "id": "file:docs/manual/src/testing.md",
-      "type": "file",
-      "name": "Testing guide",
-      "summary": "Testing documentation: running all tests with scripts/test-all.py, required tools (Rust, git, Python 3.8+, Linux build libraries), the three test stages (cargo test, plugin on newest OxiGuitar release, Features page validation), output files (summary.md, test-all.log), failure reporting procedure, and CLI options (--release, --ignore-rust-version, --core, --out).",
-      "tags": [
-        "docs",
-        "manual",
-        "testing"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/testing.md"
-    },
-    {
-      "id": "file:docs/manual/src/use-cases.md",
-      "type": "file",
-      "name": "How to use it",
-      "summary": "User guide: picking a temperament for a track via the Track tab's Temperament section, hearing a real guitar's intonation (Realistic guitar mode with four guitar types), hearing True Temperament frets (Thidell Formula 1), going back to normal (Off mode), and tips (few cents effect, bends/slides keep shape, capo counts as fret, audio export support).",
-      "tags": [
-        "docs",
-        "manual",
-        "usage",
-        "user-guide"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/use-cases.md"
-    },
-    {
-      "id": "file:.github/dependabot.yml",
-      "type": "file",
-      "name": "Dependabot configuration",
-      "summary": "Weekly version updates for Rust crates and GitHub Actions workflows, targeting the develop branch. Limits to 5 open PRs. Ignores oxiguitar-* dependencies since they come from OxiGuitar's git tags and Dependabot cannot resolve cross-tag version mismatches.",
-      "tags": [
-        "config",
-        "dependabot",
-        "dependency-management"
-      ],
-      "complexity": "simple",
-      "filePath": ".github/dependabot.yml"
-    },
-    {
-      "id": "file:.github/pull_request_template.md",
-      "type": "file",
-      "name": "PR template",
-      "summary": "GitHub pull request template requiring: description of changes with issue link, testing instructions, and a checklist (tests, docs/CHANGELOG/ROADMAP, CREDITS, no corpus files, no network use, DCO sign-off).",
-      "tags": [
-        "config",
-        "github",
-        "procedural"
-      ],
-      "complexity": "simple",
-      "filePath": ".github/pull_request_template.md"
-    },
-    {
-      "id": "file:docs/design.md",
-      "type": "file",
-      "name": "Design document",
-      "summary": "Original design specification from issue #294: plugin architecture (per-track settings, Track tab Slint section, Perform interface 1.12), how it plays (only fretted tracks, note offset calculation, bend/slide handling, dead notes/harmonics), realistic guitar model (stretching, stiffness formulas, four guitar presets with D'Addario strings, finger press parameter), True Temperament implementation (Thidell Formula 1 offsets), test coverage, and future work (Perfect Temperament, slide fret-following, custom setups).",
-      "tags": [
-        "docs",
-        "design",
-        "specification"
-      ],
-      "complexity": "complex",
-      "filePath": "docs/design.md"
-    },
-    {
-      "id": "file:docs/manual/book.toml",
-      "type": "file",
-      "name": "mdBook configuration",
-      "summary": "mdBook settings for the Temperament plugin manual: title, authors, English language, source directory src. Configures HTML output with GitHub repository URL, edit URL template, light/navy themes, no section labels, and search enabled.",
-      "tags": [
-        "config",
         "docs",
         "mdbook"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/book.toml"
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/manual/src/SUMMARY.md",
+      "name": "SUMMARY.md",
+      "type": "document",
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The mdBook manual's table of contents: the front page, then How to use it, Architecture and strategy, Requirements and assumptions, Installing, Features and their tests, Testing, Credits.",
+      "tags": [
+        "manual",
+        "mdbook",
+        "toc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/credits.md",
+      "name": "credits.md",
+      "type": "document",
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "The manual's credits: OxiGuitar's plugin SDK (MIT OR Apache-2.0) and Rust as the code, the two published intonation papers and Thidell Formula 1's published offsets and D'Addario's tension charts as the data, mdBook and cargo-deny as tools, and thanks to Anders Thidell and Paul Guy.",
+      "tags": [
+        "manual",
+        "credits",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/features.md",
+      "name": "features.md",
+      "type": "document",
+      "filePath": "docs/manual/src/features.md",
+      "summary": "Every feature and the tests that check it, one row each: Off by default, Standard Frets, the four guitars or the track's own, True Temperament Frets, curves kept, open strings and harmonics, fretted tracks only, the Track tab section, through the player, and the working plugin file. scripts/test-all.py fails when a row names no test or a test that doesn't exist.",
+      "tags": [
+        "manual",
+        "features",
+        "tests",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/how-it-works.md",
+      "name": "how-it-works.md",
+      "type": "document",
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "Architecture and strategy: the plugin is a performer that moves pitch curves by whole cents and never touches the score; the realistic guitar model (straight segments, two published papers, saddle compensated at the 12th fret, four plausible presets); True Temperament as frets hitting their targets exactly; the current limitations (one finger pressure, slides ignore passing frets, whole cents, four presets, no nut compensation); what is left out on purpose; and where you can help.",
+      "tags": [
+        "manual",
+        "architecture",
+        "docs"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/manual/src/install.md",
+      "name": "install.md",
+      "type": "document",
+      "filePath": "docs/manual/src/install.md",
+      "summary": "Installing the plugin: from a release (a zip per system, .deb, .rpm, Flatpak extension, Windows installer, macOS .pkg, SHA256SUMS), by copying temperament.oxp into the plugins folder (with the macOS quarantine note), and from the signed apt/dnf repositories on GitHub Pages or Flathub as a Flatpak extension.",
+      "tags": [
+        "manual",
+        "install",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/requirements.md",
+      "name": "requirements.md",
+      "type": "document",
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "Requirements and assumptions: OxiGuitar 0.25 or later (interface 3.0), a sound plugin that plays each string on its own pitch, Windows, macOS or Linux; the guitar set up with the 12th fret an exact octave, whole cents enough, a slide's passing frets left alone.",
+      "tags": [
+        "manual",
+        "requirements",
+        "docs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/testing.md",
+      "name": "testing.md",
+      "type": "document",
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "Testing with one command, scripts/test-all.py: what it needs (Rust, git, Python 3.8+, the build libraries), what it runs (cargo test, the plugin against the newest OxiGuitar release from a shared cache, the Features-page check), the summary.md and test-all.log it writes, what to do when something fails, the options, and the rule that a new feature comes with tests and a Features row.",
+      "tags": [
+        "manual",
+        "testing",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/use-cases.md",
+      "name": "use-cases.md",
+      "type": "document",
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use it, with screenshots: pick a temperament for a fretted track in the Track tab's Temperament section, hear a real guitar's intonation with the Guitar list (From the instrument, or nylon, steel, electric, bass), hear True Temperament frets, go back to Off; and what to know — the effect is a few cents, curves keep their shape, a capo counts as a fret, only the sound changes.",
+      "tags": [
+        "manual",
+        "usage",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:scripts/test-all.py:Cargo",
+      "type": "class",
+      "name": "Cargo",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        312,
+        469
+      ],
+      "summary": "Drives cargo for the Rust half of the run: builds every test binary with cargo test --no-run (learning which package and target each one is from the JSON compiler-artifact messages), lists the tests that would run and the ignored ones, then runs them with --no-fail-fast, parsing results, failure output and crashes as they stream.",
+      "tags": [
+        "cargo",
+        "testing",
+        "rust"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:scripts/test-all.py:Out",
+      "type": "class",
+      "name": "Out",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        69,
+        136
+      ],
+      "summary": "The terminal and the log file: every line goes to both, with colour and a redrawn progress bar on a real terminal (or a line every 30 s otherwise), a lock so streamed output from threads stays intact, and ANSI sequences turned on for Windows consoles.",
+      "tags": [
+        "output",
+        "logging",
+        "progress-bar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/intonation.rs:Guitar",
+      "name": "Guitar",
+      "type": "class",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        54,
+        70
+      ],
+      "summary": "A guitar's geometry and its set of strings: the scale length, the nut's height over the first fret's top, the action over the 12th fret on the highest and lowest strings, how far the finger presses the string below the frets' tops, and the strings highest first.",
+      "tags": [
+        "rust",
+        "struct",
+        "guitar",
+        "model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/intonation.rs:StringSpec",
+      "name": "StringSpec",
+      "type": "class",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        39,
+        50
+      ],
+      "summary": "One string of a set, as made for its standard pitch: the MIDI key it is tuned to, its tension at that pitch on the set's scale in newtons (the maker's chart), the diameter of what carries the tension (the whole string when plain, the core when wound), and that core's Young's modulus.",
+      "tags": [
+        "rust",
+        "struct",
+        "string",
+        "model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/intonation.rs:Tuned",
+      "name": "Tuned",
+      "type": "class",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        75,
+        86
+      ],
+      "summary": "A string on a guitar, tuned and set up: what StringSpec is as tuned to a key, at its height, with its saddle compensated — the scale, nut, action and press, the stretching stiffness κ and bending stiffness EI/T₀, and how far the saddle sits behind the scale length.",
+      "tags": [
+        "rust",
+        "struct",
+        "string",
+        "model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/lib.rs:TemperamentPlugin",
+      "name": "TemperamentPlugin",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        31,
+        33
+      ],
+      "summary": "The plugin: holds the Track tab's section, implements Plugin (start builds the section, performer and ui hand it out) and Performer (perform delegates to perform::perform); export_plugin! generates the entry points.",
+      "tags": [
+        "rust",
+        "plugin",
+        "struct"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/section.rs:Section",
+      "name": "Section",
+      "type": "class",
+      "filePath": "src/section.rs",
+      "lineRange": [
+        70,
+        73
+      ],
+      "summary": "The section's side in the plugin: the host it talks to and the track's settings as the Track tab holds them, behind a mutex; implements Ui.",
+      "tags": [
+        "rust",
+        "ui",
+        "struct"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/settings.rs:Mode",
+      "name": "Mode",
+      "type": "class",
+      "filePath": "src/settings.rs",
+      "lineRange": [
+        23,
+        31
+      ],
+      "summary": "How a track's fretted notes are tuned: Off (equal temperament, the default, also for unknown keys), Realistic (as a real guitar plays them) or Formula1 (True Temperament's Thidell Formula 1). ALL lists the three in the section's order, with their settings keys and names.",
+      "tags": [
+        "rust",
+        "enum",
+        "settings",
+        "mode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/settings.rs:Track",
+      "name": "Track",
+      "type": "class",
+      "filePath": "src/settings.rs",
+      "lineRange": [
+        63,
+        68
+      ],
+      "summary": "A track's settings: the mode and the guitar kind the realistic mode models, kept together whatever the mode so switching back and forth loses nothing.",
+      "tags": [
+        "rust",
+        "struct",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/strings.rs:Kind",
+      "name": "Kind",
+      "type": "class",
+      "filePath": "src/strings.rs",
+      "lineRange": [
+        116,
+        128
+      ],
+      "summary": "The kinds of guitar, as the track section names them: Auto (from the track's General MIDI program, the default), Nylon, Steel, Electric, Bass. ALL lists them in the section's order, with their settings keys and names.",
+      "tags": [
+        "rust",
+        "enum",
+        "guitar",
+        "kind"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "name": "dependabot.yml",
+      "type": "config",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot's configuration: weekly version-update pull requests into develop for the Rust crates and the workflows' actions, five open at a time, ignoring the oxiguitar-* crates (they come from a git tag of OxiGuitar's repository, moved by hand).",
+      "tags": [
+        "dependabot",
+        "ci",
+        "yaml"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/manual/book.toml",
+      "name": "book.toml",
+      "type": "config",
+      "filePath": "docs/manual/book.toml",
+      "summary": "The mdBook configuration for the manual: title, authors, src folder, and the HTML output's git repository and edit URLs, themes, search — built by docs.yml and published to GitHub Pages.",
+      "tags": [
+        "mdbook",
+        "manual",
+        "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tests/suite.json",
+      "name": "suite.json",
+      "type": "config",
+      "filePath": "tests/suite.json",
+      "summary": "The test suite's repository pointer: mateusrdp/oxiguitar-temperament, with the one plugin (temperament, package oxiguitar-temperament-plugin, library oxiguitar_temperament_plugin) that scripts/test-all.py tests against the newest OxiGuitar release.",
+      "tags": [
+        "testing",
+        "config",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "type": "document",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "The pull request template: what changed, how to try it, and a checklist — tests added or updated, docs/CHANGELOG/ROADMAP updated, CREDITS.md for anything ported, no corpus files and no network use outside user-started downloads.",
+      "tags": [
+        "github",
+        "pull-request",
+        "template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/design.md",
+      "name": "design.md",
+      "type": "document",
+      "filePath": "docs/design.md",
+      "summary": "The design record from mateusrdp/oxiguitar#294: what Mateus decided (a performer plugin, per-track choice saved with the score, Thidell Formula 1 with equal temperament dropped, one Perform extended in place); how it plays (fretted tracks only, capo counts as a fret, one offset per note, whole cents); the realistic guitar model with every number and the per-string-per-fret results table; True Temperament's published targets; the checks; and what waits (Perfect Temperament, slides following frets, custom set-ups).",
+      "tags": [
+        "design",
+        "decisions",
+        "docs"
+      ],
+      "complexity": "complex"
     },
     {
       "id": "file:scripts/apt-install.sh",
       "type": "file",
-      "name": "APT install script",
-      "summary": "Resilient apt package installation for CI: monitors download progress to detect stalled mirrors, rotates mirrors on failure (up to 5 tries), keeps downloaded packages in cache, stops only when downloads are stuck (not slow). Uses Python to reorder mirror priorities. Shared across all OxiGuitar repositories. Environment variables: APT_STALL_SECONDS (120), APT_TRIES (5).",
+      "name": "apt-install.sh",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Installs packages on a GitHub Actions Ubuntu runner without letting a bad mirror fail the job: apt is never stopped for being slow, only for being stuck — its download folders are watched and it is stopped and retried when they stop growing, each retry moves the used mirror to the back of the list, and what a try downloaded stays in apt's cache. The same file in every OxiGuitar repository.",
       "tags": [
-        "script",
         "ci",
+        "shell",
+        "apt",
         "infrastructure"
       ],
-      "complexity": "moderate",
-      "filePath": "scripts/apt-install.sh"
-    },
-    {
-      "id": "file:scripts/check-dco.sh",
-      "type": "file",
-      "name": "DCO sign-off checker",
-      "summary": "Checks Developer Certificate of Origin sign-off on all commits in a range (BASE..HEAD). Skips bot commits (Claude app via noreply@anthropic.com, Dependabot via noreply@github.com with Co-Authored-By). Verifies Signed-off-by trailer matches author email. Used in CI's dco job on pull requests.",
-      "tags": [
-        "script",
-        "ci",
-        "dco",
-        "procedural"
-      ],
-      "complexity": "simple",
-      "filePath": "scripts/check-dco.sh"
+      "complexity": "moderate"
     },
     {
       "id": "file:scripts/test-all.py",
       "type": "file",
-      "name": "Test runner",
-      "summary": "Unified test runner for all OxiGuitar repositories (1393 lines). Builds and runs cargo test, tests plugins against the newest OxiGuitar release, validates the Features page. Features: progress bar, environment detection (host triple, OS, arch), corpus testing through oxiguitar-cli (detect, convert, info), plugin contract checking, plugin file building (tar archives), feature-to-test validation, structured summary output (summary.md, test-all.log, corpus-*.json). Python 3.8+ standard library only.",
+      "name": "test-all.py",
+      "filePath": "scripts/test-all.py",
+      "summary": "Runs every test of the repository with one command, on your own corpus: cargo test over the whole workspace with a progress bar, the plugin against the newest release of OxiGuitar (fetched into a shared cache, built, checked with oxiguitar-plugin-test, and corpus files converted through oxiguitar-cli), the extra stages tests/suite.json names, and a check that every feature on the manual's Features page has a test. Writes summary.md, test-all.log and corpus-*.json to target/test-all/<time>/; exit 0 passed, 1 failed, 2 could not start. The same file in every OxiGuitar repository.",
       "tags": [
-        "script",
         "testing",
-        "runner",
-        "python"
+        "python",
+        "ci",
+        "corpus"
       ],
       "complexity": "complex",
-      "filePath": "scripts/test-all.py"
+      "languageNotes": "Python 3.8+, standard library only; long-running commands are streamed line by line into the log while a progress bar redraws on the terminal."
     },
     {
-      "id": "file:struct:src/intonation.rs:StringSpec:src/intonation.rs",
-      "type": "struct:src/intonation.rs:StringSpec",
-      "name": "Intonation model",
-      "summary": "Physical model of real guitar intonation errors: StringSpec (MIDI key, tension, core diameter, Young's modulus), Guitar (scale length, nut height, action range, finger press depth, string specs), Tuned (compensated string with saddle setback). Computes fret-to-fret pitch offset from equal temperament due to string stretching and stiffness. Uses Varieschi & Gower (2010) and Anderson & Beausoleil (2024) formulas. Binary search for saddle compensation. FRETS constant caps at 24.",
+      "id": "file:src/intonation.rs",
+      "name": "intonation.rs",
+      "type": "file",
+      "filePath": "src/intonation.rs",
+      "summary": "How far a real guitar's fretted notes are from equal temperament: the stretched, stiff string of Varieschi and Gower and of Anderson and Beausoleil — StringSpec, Guitar and Tuned, the saddle compensated at the 12th fret, and the error in cents per fret, from the geometry and the string alone.",
       "tags": [
-        "code",
         "rust",
-        "physics",
         "intonation",
+        "physics",
         "model"
       ],
-      "complexity": "complex",
-      "filePath": "src/intonation.rs"
+      "complexity": "complex"
     },
     {
-      "id": "file:src/lib.rs:src/lib.rs",
-      "type": "file:src/lib.rs",
-      "name": "Plugin library entry point",
-      "summary": "Root module declaring all public submodules (intonation, perform, section, settings, strings, true_temperament). Defines SECTION constant for the Track tab section ID. TemperamentPlugin struct holding a section::Section, implementing Plugin (start creates the section) and Performer (delegates to perform::perform). Exports the plugin via oxiguitar_plugin::export_plugin!. Includes a test validating manifest.json against the plugin type.",
+      "id": "file:src/lib.rs",
+      "name": "lib.rs",
+      "type": "file",
+      "filePath": "src/lib.rs",
+      "summary": "The plugin's entry point: TemperamentPlugin implements Plugin (start, performer, ui) and Performer (perform delegating to perform::perform), the SECTION const names the Track tab's section, the six modules are declared, and export_plugin! generates the cdylib's entry points. Its test checks the manifest against the plugin.",
       "tags": [
-        "code",
         "rust",
         "plugin",
-        "entry-point"
+        "entry-point",
+        "tested"
       ],
-      "complexity": "simple",
-      "filePath": "src/lib.rs"
+      "complexity": "simple"
     },
     {
-      "id": "file:src/perform.rs:src/perform.rs",
-      "type": "file:src/perform.rs",
-      "name": "Performance engine",
-      "summary": "Core performance function: takes a Perform track and returns Vec<PlayedNote> with pitch offsets applied. Handles three modes: Off (no change), Realistic (cents offset from intonation model), Formula1 (Thidell Formula 1 table lookup). Key logic: skips non-fretted tracks, dead notes, and open strings in realistic mode. Harmonics take open string offset. Bends/slides keep their curve shape with the starting fret's offset added. Prepares Tuned setups per staff once, then maps each note.",
+      "id": "file:src/perform.rs",
+      "name": "perform.rs",
+      "type": "file",
+      "filePath": "src/perform.rs",
+      "summary": "Playing a track's notes at its temperament (Request::Perform): each fretted note's pitch curve moved by its string's and fret's offset in whole cents, on top of whatever bend, slide or vibrato it already has. Only fretted tracks change; dead notes have no pitch; harmonics take the open string's offset; a note keeps the offset of the fret it starts at.",
       "tags": [
-        "code",
         "rust",
-        "performance",
-        "audio"
+        "perform",
+        "player"
       ],
-      "complexity": "moderate",
-      "filePath": "src/perform.rs"
+      "complexity": "moderate"
     },
     {
-      "id": "file:src/section.rs:src/section.rs",
-      "type": "file:src/section.rs",
-      "name": "UI section handler",
-      "summary": "Track tab UI section implementation for the Temperament settings. properties() builds the UI property list (modes, mode, about text, realistic flag, guitars, guitar). change() handles mode-chosen and guitar-chosen callbacks, updating Track settings. Section struct holds a Host and Mutex<Map<String, Json>> for current settings. Implements Ui trait with shown() (pushes properties to the Slint view) and callback() (processes user input, updates track settings via host). Includes a compile-time test validating the Slint file has matching properties and callbacks.",
+      "id": "file:src/section.rs",
+      "name": "section.rs",
+      "type": "file",
+      "filePath": "src/section.rs",
+      "summary": "The Track tab's section \"Temperament\": properties for a track's settings (the mode list, the guitar list, the current picks), change for the section's callbacks (mode-chosen, guitar-chosen), and the Section struct implementing Ui — shown and callback talking to the host. Drawn by ui/temperament.slint; no caption or description (mateusrdp/oxiguitar#353).",
       "tags": [
-        "code",
         "rust",
         "ui",
         "slint",
-        "interface"
+        "settings"
       ],
-      "complexity": "moderate",
-      "filePath": "src/section.rs"
+      "complexity": "moderate"
     },
     {
-      "id": "file:src/settings.rs:src/settings.rs",
-      "type": "file:src/settings.rs",
-      "name": "Settings persistence",
-      "summary": "Track temperament settings storage: Mode enum (Off, Realistic, Formula1) with key strings and display names in Mode::ALL array. Track struct holding mode and guitar Kind. from_map/from_text parse JSON settings (graceful fallback to defaults for unknown/invalid input). write() serializes settings into a Map. Mode::key() and Mode::from_key() handle string-to-enum conversion.",
+      "id": "file:src/settings.rs",
+      "name": "settings.rs",
+      "type": "file",
+      "filePath": "src/settings.rs",
+      "summary": "A track's temperament, kept per track beside the score in the .oxg file under oxiguitar.temperament: Mode (off, realistic, formula-1) and Track (mode and guitar kind), with from_map, from_text and write — what can't be read is the default, so switching modes back and forth loses nothing.",
       "tags": [
-        "code",
         "rust",
         "settings",
         "persistence"
       ],
-      "complexity": "simple",
-      "filePath": "src/settings.rs"
+      "complexity": "simple"
     },
     {
-      "id": "file:src/strings.rs:src/strings.rs",
-      "type": "file:src/strings.rs",
-      "name": "Guitar string definitions",
-      "summary": "Four guitar presets: NYLON (650mm, D'Addario EJ45), STEEL (25.4in, EJ16), ELECTRIC (25.5in, EXL110), BASS (34in, EXL170). Each defines scale, nut height, action range, press depth, and StringSpec array. Kind enum (Auto, Nylon, Steel, Electric, Bass) with of_program() mapping General MIDI programs to guitar kinds, guitar() returning the appropriate Guitar reference. Constants for unit conversions (LBF, INCH) and material properties (STEEL_E, NYLON_E).",
+      "id": "file:src/strings.rs",
+      "name": "strings.rs",
+      "type": "file",
+      "filePath": "src/strings.rs",
+      "summary": "The guitars the model plays: NYLON, STEEL, ELECTRIC and BASS as plausible instruments of their kind with the makers' published tensions and common factory set-ups, the Kind enum (Auto, Nylon, Steel, Electric, Bass), and of_program picking the kind from the track's General MIDI program.",
       "tags": [
-        "code",
         "rust",
-        "guitar",
-        "strings",
-        "presets"
+        "guitars",
+        "presets",
+        "data"
       ],
-      "complexity": "moderate",
-      "filePath": "src/strings.rs"
+      "complexity": "moderate"
     },
     {
-      "id": "file:src/true_temperament.rs:src/true_temperament.rs",
-      "type": "file:src/true_temperament.rs",
-      "name": "True Temperament model",
-      "summary": "Thidell Formula 1 temperament implementation: FORMULA_1 array of 12 note offsets (C +2 through B \u22121 cents), FORMULA_1_OPEN array of 6 standard-tuning open string offsets. formula_1(key) looks up the note's offset by MIDI key modulo 12. formula_1_open(key) returns the published open string tuning for standard strings, falling back to the note offset for other tunings or bass strings.",
+      "id": "file:src/true_temperament.rs",
+      "name": "true_temperament.rs",
+      "type": "file",
+      "filePath": "src/true_temperament.rs",
+      "summary": "True Temperament frets modelled as Thidell Formula 1: the published per-note offsets from equal temperament (−4 to +4 cents) and the open strings' tuning, formula_1 for a fretted note and formula_1_open for an open string. True Temperament's equal-tempered fret set is not offered — it would sound as Off.",
       "tags": [
-        "code",
         "rust",
-        "temperament",
-        "true-temperament"
+        "true-temperament",
+        "formula-1",
+        "model"
       ],
-      "complexity": "simple",
-      "filePath": "src/true_temperament.rs"
+      "complexity": "simple"
     },
     {
-      "id": "file:tests/contract.rs:tests/contract.rs",
-      "type": "file:tests/contract.rs",
-      "name": "Contract test suite",
-      "summary": "Integration tests that build the plugin as a .oxp file and test it through OxiGuitar's real plugin host. the_plugin_file_keeps_the_contract() validates the built .oxp against the plugin contract checker. the_host_plays_a_track_at_its_temperament() creates test tracks and verifies: Off mode changes nothing, Formula 1 applies correct offsets, Realistic mode sharpens first fret, non-fretted tracks are untouched.",
+      "id": "file:tests/contract.rs",
+      "name": "contract.rs",
+      "type": "file",
+      "filePath": "tests/contract.rs",
+      "summary": "The contract suite: builds this crate as temperament.oxp (debug build, once), checks it through oxiguitar-plugin-test as the app would load it, then runs the built file through OxiGuitar's own plugin host and has it play a track at each temperament — off changes nothing, Formula 1 moves the G string's notes by the published offsets, realistic goes sharp at the first fret, a Keyboard track is left alone.",
       "tags": [
-        "code",
         "rust",
-        "testing",
-        "integration",
-        "contract"
+        "test",
+        "contract",
+        "integration"
       ],
-      "complexity": "moderate",
-      "filePath": "tests/contract.rs"
+      "complexity": "moderate"
     },
     {
-      "id": "file:tests/suite.json:tests/suite.json",
-      "type": "file:tests/suite.json",
-      "name": "Test suite configuration",
-      "summary": "Test suite metadata declaring the repository name (mateusrdp/oxiguitar-temperament) and plugin configuration (name: temperament, package: oxiguitar-temperament-plugin, library: oxiguitar_temperament_plugin). Used by test-all.py to identify plugins for contract testing.",
+      "id": "file:ui/temperament.slint",
+      "name": "temperament.slint",
+      "type": "file",
+      "filePath": "ui/temperament.slint",
+      "summary": "The Track tab's Temperament section, drawn in Slint: TemperamentSection with the modes and guitars ComboBoxes, the Guitar row shown only in the realistic mode, and the mode-chosen and guitar-chosen callbacks. src/section.rs sets every property and hears the choices; a test compiles the file with what the section uses.",
       "tags": [
-        "config",
-        "testing",
-        "suite"
-      ],
-      "complexity": "simple",
-      "filePath": "tests/suite.json"
-    },
-    {
-      "id": "file:ui/temperament.slint:ui/temperament.slint",
-      "type": "file:ui/temperament.slint",
-      "name": "Temperament UI component",
-      "summary": "Slint UI definition for the Temperament section in the Track tab. TemperamentSection component with in properties (modes list, mode index, about text, realistic flag, guitars list, guitar index) and callbacks (mode-chosen, guitar-chosen). Layout: Tuning label with mode ComboBox, about text description, conditional Guitar ComboBox shown only when realistic mode is active. Two-way binding between ComboBox index and property.",
-      "tags": [
-        "code",
         "slint",
         "ui",
-        "interface"
+        "view"
       ],
-      "complexity": "simple",
-      "filePath": "ui/temperament.slint"
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "function",
+      "name": "rotate_mirrors",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        95,
+        124
+      ],
+      "summary": "Moves the mirror with the best priority to the back of /etc/apt/apt-mirrors.txt and renumbers the list, so the next try fetches from a different mirror; mirrors without a priority count as last, as apt does.",
+      "tags": [
+        "apt",
+        "mirrors",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:watched_apt",
+      "type": "function",
+      "name": "watched_apt",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        66,
+        91
+      ],
+      "summary": "Runs apt-get in the background while watching the bytes in its download folders: returns apt's status when it finishes, or 124 after killing it when nothing has downloaded for STALL seconds (default 120).",
+      "tags": [
+        "apt",
+        "watchdog",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:build_plugin_files",
+      "type": "function",
+      "name": "build_plugin_files",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        773,
+        799
+      ],
+      "summary": "Builds this repository's plugins as .oxp files for this system (or the bare library for an older core that reads it), packing each with pack_plugin.",
+      "tags": [
+        "build",
+        "plugin",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:cache_dir",
+      "type": "function",
+      "name": "cache_dir",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        686,
+        697
+      ],
+      "summary": "Where fetched releases of the core are kept between runs, shared by every OxiGuitar repository on the machine (~/.cache/oxiguitar-test-all, the macOS and Windows cache folders, or OXIGUITAR_TEST_CACHE).",
+      "tags": [
+        "cache",
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "function",
+      "name": "cargo_with_progress",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        668,
+        683
+      ],
+      "summary": "Runs a cargo command with --message-format=json-render-diagnostics, counting compiler-artifact messages to drive a progress bar.",
+      "tags": [
+        "cargo",
+        "progress-bar",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:check_features",
+      "type": "function",
+      "name": "check_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        589,
+        619
+      ],
+      "summary": "Checks every feature on the Features page names at least one test and every test it names exists; tokens may be system-qualified (linux:...) or name a stage:, and tests for other systems are listed separately, not as problems.",
+      "tags": [
+        "features",
+        "validation",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:corpus_through_core",
+      "type": "function",
+      "name": "corpus_through_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        880,
+        971
+      ],
+      "summary": "The big corpus stage: every corpus file through the newest core's oxiguitar-cli in a scratch OXIGUITAR_HOME — detected, read with info, then converted to each of our formats and read back twice more, the third trip changing nothing the second wrote; writes corpus-through-core.json with a failure per file (size, SHA-256, last error lines).",
+      "tags": [
+        "corpus",
+        "conversion",
+        "testing",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:describe_corpus",
+      "type": "function",
+      "name": "describe_corpus",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        262,
+        280
+      ],
+      "summary": "Walks the corpus folder recursively and logs every file's path, size and SHA-256 (skipping hashes above 64 MB), returning totals by extension for the summary.",
+      "tags": [
+        "corpus",
+        "hashing",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:env_info",
+      "type": "function",
+      "name": "env_info",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        977,
+        1013
+      ],
+      "summary": "The environment block of the summary: runner version, repository, date, system, python, rustc, cargo, git commit, branch and dirty state, options, set OXIGUITAR_* variables, and corpus totals.",
+      "tags": [
+        "reporting",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:fetch_readers",
+      "type": "function",
+      "name": "fetch_readers",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        863,
+        877
+      ],
+      "summary": "Downloads the newest releases of other format plugins through the core release's own scripts/released-plugins.sh, so files of their formats can be written in ours.",
+      "tags": [
+        "readers",
+        "download",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:info_text",
+      "type": "function",
+      "name": "info_text",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        830,
+        848
+      ],
+      "summary": "oxiguitar-cli info --bars on a score file: the score's structure bar by bar, with the file's own name replaced by FILE and the import log left out, so two readings of the same file compare equal.",
+      "tags": [
+        "cli",
+        "comparison",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:latest_core_tag",
+      "type": "function",
+      "name": "latest_core_tag",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        629,
+        651
+      ],
+      "summary": "The tag of the newest published release of OxiGuitar (pre-releases count, until v1.0): GitHub's releases API first, falling back to git ls-remote when the API does not answer.",
+      "tags": [
+        "github",
+        "releases",
+        "network"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1159,
+        1385
+      ],
+      "summary": "The entry point: parses options, loads suite.json, sets up the corpus and environment, skips everything for a plugin of another system, then runs the setup steps, the cargo build, list and run, the plugin stages (core, plugin files, contract, corpus through the core), suite.json's extra stages, the features-page check, and writes the summary; returns 0 passed, 1 failed, 2 could not start.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:pack_plugin",
+      "type": "function",
+      "name": "pack_plugin",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        749,
+        770
+      ],
+      "summary": "Writes a plugin .oxp file: an uncompressed ustar tar of the manifest as manifest.json, the built library as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders in name order — the file format OxiGuitar 0.23 and later read.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:parse_features",
+      "type": "function",
+      "name": "parse_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        558,
+        579
+      ],
+      "summary": "Reads the manual's Features page tables into (feature, [test ids]) rows, taking the test names from the Tests column's backticked tokens.",
+      "tags": [
+        "features",
+        "parsing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:plugin_names",
+      "type": "function",
+      "name": "plugin_names",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "The names this repository's plugin manifests give (what oxiguitar-cli detect prints), read from each manifest.",
+      "tags": [
+        "plugin",
+        "manifest",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:prepare_core",
+      "type": "function",
+      "name": "prepare_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        700,
+        735
+      ],
+      "summary": "A checkout of the core — the newest release into the shared cache, or the --core DIR the user gives — with oxiguitar-cli and oxiguitar-plugin-test built; returns None with a note when it cannot be had (no network, or the core does not build here).",
+      "tags": [
+        "core",
+        "build",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_capture",
+      "type": "function",
+      "name": "run_capture",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        151,
+        164
+      ],
+      "summary": "Runs a short command and returns (exit status, output), never raising: 127 when the program is not found, 124 on timeout, 126 on other OS errors. Resolves the program along PATH first, so Windows does not pick up System32's bash before Git's.",
+      "tags": [
+        "subprocess",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_contract",
+      "type": "function",
+      "name": "run_contract",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        802,
+        827
+      ],
+      "summary": "Runs the newest core's oxiguitar-plugin-test checker on each built plugin file, with the plugins they need beside them (--with), collecting FAIL lines; skipped when the checker cannot load them.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_setup",
+      "type": "function",
+      "name": "run_setup",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        523,
+        549
+      ],
+      "summary": "Runs a setup step from suite.json before the build: fetches or builds something the tests need, and with env_from_stdout turns the step's last printed line into an environment variable for everything after it.",
+      "tags": [
+        "testing",
+        "setup",
+        "suite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_stage",
+      "type": "function",
+      "name": "run_stage",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        475,
+        520
+      ],
+      "summary": "Runs one command from suite.json's stages: skipped when it is for another system, needs a missing tool, or its ready check fails; an advisory stage (a speed budget) that fails is reported but does not fail the run.",
+      "tags": [
+        "testing",
+        "stages",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:stream",
+      "type": "function",
+      "name": "stream",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        167,
+        183
+      ],
+      "summary": "Runs a long command, sending every output line to the log and to a callback as it arrives, and returns its exit status (127 when the program is missing).",
+      "tags": [
+        "subprocess",
+        "streaming",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:tail",
+      "type": "function",
+      "name": "tail",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1027,
+        1044
+      ],
+      "summary": "The lines worth reading of a failure: backtraces left out (they are in the log), head and tail kept when there are too many.",
+      "tags": [
+        "reporting",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:this_os",
+      "type": "function",
+      "name": "this_os",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        209,
+        218
+      ],
+      "summary": "The OS the tests are built for and run on — linux, macos or windows — read from the Rust host triple, falling back to platform.system().",
+      "tags": [
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:write_summary",
+      "type": "function",
+      "name": "write_summary",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1047,
+        1153
+      ],
+      "summary": "Writes target/test-all/<time>/summary.md: the result line, environment table, stage table, failure details, contract failures, per-corpus-test tables with failing files and their hashes, the features-page check, and the 'Reporting a problem' steps; returns whether everything passed.",
+      "tags": [
+        "reporting",
+        "summary",
+        "documentation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/intonation.rs:compensated",
+      "name": "compensated",
+      "type": "function",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        205,
+        219
+      ],
+      "summary": "The saddle's setback that makes the 12th fret an exact octave: the error falls as the saddle moves back, so sixty halvings between 0 and 5% of the scale find it.",
+      "tags": [
+        "rust",
+        "compensation",
+        "binary-search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/intonation.rs:error_with",
+      "name": "error_with",
+      "type": "function",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        117,
+        143
+      ],
+      "summary": "The pitch of fret n over the open string's, less equal temperament's, in cents, with the saddle setback behind the scale length: the pressed string's path (nut, finger, fret, saddle) against the open one gives the stretch and the tension rise, the vibrating length gives the stiffness, and the ratio of the two — both strings' stiff factors included — is the error.",
+      "tags": [
+        "rust",
+        "physics",
+        "cents",
+        "model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/intonation.rs:tuned",
+      "name": "tuned",
+      "type": "function",
+      "filePath": "src/intonation.rs",
+      "lineRange": [
+        174,
+        199
+      ],
+      "summary": "String `string` of `strings` (from 0, the highest) tuned to `key`, set up as a luthier would: the set's string made for the nearest pitch — retuned within two semitones with the tension following the square of the frequency, further away standing for a string made for that key — its action shared between the highest and lowest, and its saddle set back until the 12th fret plays an exact octave.",
+      "tags": [
+        "rust",
+        "setup",
+        "compensation",
+        "model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/perform.rs:perform",
+      "name": "perform",
+      "type": "function",
+      "filePath": "src/perform.rs",
+      "lineRange": [
+        28,
+        64
+      ],
+      "summary": "The track's notes at its temperament: the settings read from the track's text; off or not fretted, the notes pass through; otherwise each staff's strings are set up once from the track's program and tuning, and every note whose offset is not zero has its whole pitch curve moved by it in whole cents (a bend stays at its fret, a slide's own curve takes it on from there).",
+      "tags": [
+        "rust",
+        "perform",
+        "player",
+        "entry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/section.rs:callback",
+      "name": "callback",
+      "type": "function",
+      "filePath": "src/section.rs",
+      "lineRange": [
+        98,
+        111
+      ],
+      "summary": "Ui::callback: for this section's view only — the stored settings changed by the pick, written back to the host with set_track_settings, and the section's properties refreshed.",
+      "tags": [
+        "rust",
+        "ui",
+        "trait-impl",
+        "callback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/section.rs:change",
+      "name": "change",
+      "type": "function",
+      "filePath": "src/section.rs",
+      "lineRange": [
+        44,
+        65
+      ],
+      "summary": "Changes `settings` for the section's callback `callback` with `args` — mode-chosen or guitar-chosen, the picked index into Mode::ALL or Kind::ALL — writing the track's settings back; false when it changes nothing (an unknown callback, a pick out of range).",
+      "tags": [
+        "rust",
+        "ui",
+        "callback",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/section.rs:properties",
+      "name": "properties",
+      "type": "function",
+      "filePath": "src/section.rs",
+      "lineRange": [
+        21,
+        39
+      ],
+      "summary": "The section's properties for a track whose settings are `settings`: the mode names, the current mode's index, whether the realistic mode is on (the Guitar row shows then), and the guitar names with the current kind's index.",
+      "tags": [
+        "rust",
+        "ui",
+        "properties"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/section.rs:shown",
+      "name": "shown",
+      "type": "function",
+      "filePath": "src/section.rs",
+      "lineRange": [
+        86,
+        96
+      ],
+      "summary": "Ui::shown: for this section's view only — the track's settings parsed from what the Track tab holds, stored, and pushed to the host as the section's properties.",
+      "tags": [
+        "rust",
+        "ui",
+        "trait-impl"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/strings.rs:guitar",
+      "name": "guitar",
+      "type": "function",
+      "filePath": "src/strings.rs",
+      "lineRange": [
+        153,
+        161
+      ],
+      "summary": "The guitar for this kind, on a track of `program`: the preset for Nylon, Steel, Electric or Bass; Auto resolves through of_program first.",
+      "tags": [
+        "rust",
+        "guitar",
+        "preset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/strings.rs:of_program",
+      "name": "of_program",
+      "type": "function",
+      "filePath": "src/strings.rs",
+      "lineRange": [
+        143,
+        150
+      ],
+      "summary": "The kind a General MIDI program sounds like: nylon (24), steel (25, and the banjo and sitar), electric (26 to 31), bass (32 to 39).",
+      "tags": [
+        "rust",
+        "midi",
+        "program",
+        "mapping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/true_temperament.rs:formula_1_open",
+      "name": "formula_1_open",
+      "type": "function",
+      "filePath": "src/true_temperament.rs",
+      "lineRange": [
+        47,
+        52
+      ],
+      "summary": "An open string tuned to `key` on a Thidell Formula 1 neck, in cents: the published tuning for standard tuning's strings (E −2, A 0, D +2, G +4, B −1, E −1 — the first string's E is 1 cent flat where a fretted E is 2), the note's offset for any other.",
+      "tags": [
+        "rust",
+        "true-temperament",
+        "open-strings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "The plugin's changelog, Keep a Changelog format: 0.1.0's first release (the three modes), the Slint section, the .oxp tar file, the interface 2.0 and 3.0 moves, the shorter section (0.5.1), the manifest's manual key (0.5.2, SDK v0.29.0) and an [Unreleased] section with security notes on serde_json and the yanked serde 1.0.229.",
+      "tags": [
+        "changelog",
+        "docs",
+        "markdown"
+      ],
+      "complexity": "moderate"
     }
   ],
   "edges": [
     {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/use-cases.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/how-it-works.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/requirements.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/install.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/testing.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/README.md",
-      "target": "file:docs/manual/src/credits.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/README.md",
-      "type": "contains",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/use-cases.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/how-it-works.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/requirements.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/install.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/testing.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/credits.md",
-      "type": "references",
-      "direction": "forward"
-    },
-    {
-      "source": "file:build-oxp.sh",
-      "target": "file:manifest.json",
-      "type": "packages",
-      "direction": "forward"
-    },
-    {
-      "source": "file:.github/workflows/ci.yml",
+      "source": "pipeline:.github/workflows/ci.yml",
       "target": "file:scripts/apt-install.sh",
-      "type": "uses",
-      "direction": "forward"
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:.github/workflows/ci.yml",
-      "target": "file:scripts/check-dco.sh",
-      "type": "uses",
-      "direction": "forward"
-    },
-    {
-      "source": "file:.github/workflows/ci.yml",
+      "source": "pipeline:.github/workflows/ci.yml",
       "target": "file:scripts/test-all.py",
-      "type": "uses",
-      "direction": "forward"
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:.github/workflows/docs.yml",
-      "target": "file:docs/manual/book.toml",
-      "type": "builds",
-      "direction": "forward"
+      "source": "pipeline:.github/workflows/docs.yml",
+      "target": "config:docs/manual/book.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:Cargo.toml",
+      "source": "pipeline:.github/workflows/release.yml",
       "target": "file:build-oxp.sh",
-      "type": "builds",
-      "direction": "forward"
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:.github/workflows/ci.yml",
-      "target": "file:Cargo.toml",
-      "type": "validates",
-      "direction": "forward"
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:deny.toml",
-      "target": "file:Cargo.toml",
-      "type": "validates",
-      "direction": "forward"
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:.github/dependabot.yml",
-      "target": "file:Cargo.toml",
-      "type": "monitors",
-      "direction": "forward"
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
-      "source": "file:CLAUDE.md",
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:CLAUDE.md",
       "target": "file:scripts/test-all.py",
       "type": "references",
-      "direction": "forward"
+      "direction": "forward",
+      "weight": 1
     },
     {
-      "source": "file:CLAUDE.md",
-      "target": "file:Cargo.toml",
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
       "type": "references",
-      "direction": "forward"
+      "direction": "forward",
+      "weight": 1
     },
     {
-      "source": "file:CONTRIBUTING.md",
-      "target": "file:scripts/check-dco.sh",
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:docs/manual/src/features.md",
       "type": "references",
-      "direction": "forward"
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/design.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/credits.md",
+      "target": "file:src/intonation.rs",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/credits.md",
+      "target": "file:src/true_temperament.rs",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:ui/temperament.slint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/design.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/intonation.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/perform.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/section.rs",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/strings.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/true_temperament.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:ui/temperament.slint",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/use-cases.md",
+      "target": "file:ui/temperament.slint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tests/suite.json",
+      "target": "file:scripts/test-all.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/intonation.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/perform.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/strings.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/true_temperament.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:watched_apt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Cargo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Out",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:build_plugin_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cache_dir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:check_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:corpus_through_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:describe_corpus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:env_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:fetch_readers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:info_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:latest_core_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:pack_plugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:parse_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:plugin_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:prepare_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_contract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_stage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:tail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:this_os",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:write_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:Guitar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:Guitar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:StringSpec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:StringSpec",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:Tuned",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "class:src/intonation.rs:Tuned",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "function:src/intonation.rs:compensated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "function:src/intonation.rs:error_with",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "function:src/intonation.rs:tuned",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/intonation.rs",
+      "target": "function:src/intonation.rs:tuned",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:TemperamentPlugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:TemperamentPlugin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/contract.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "function:src/perform.rs:perform",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "function:src/perform.rs:perform",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "class:src/section.rs:Section",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "class:src/section.rs:Section",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:callback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:change",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:change",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:properties",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:properties",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "function:src/section.rs:shown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/settings.rs",
+      "target": "class:src/settings.rs:Mode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/settings.rs",
+      "target": "class:src/settings.rs:Mode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/settings.rs",
+      "target": "class:src/settings.rs:Track",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/settings.rs",
+      "target": "class:src/settings.rs:Track",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "class:src/strings.rs:Kind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "class:src/strings.rs:Kind",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:guitar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:guitar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:of_program",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "function:src/strings.rs:of_program",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/true_temperament.rs",
+      "target": "function:src/true_temperament.rs:formula_1_open",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/true_temperament.rs",
+      "target": "function:src/true_temperament.rs:formula_1_open",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/intonation.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/perform.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/section.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/strings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/true_temperament.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "file:src/intonation.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/perform.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "file:src/settings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/section.rs",
+      "target": "file:src/strings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/settings.rs",
+      "target": "file:src/strings.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/strings.rs",
+      "target": "file:src/intonation.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
     {
-      "name": "CI/CD Pipelines",
-      "nodes": [
-        "file:.github/workflows/ci.yml",
-        "file:.github/workflows/docs.yml",
-        "file:.github/workflows/publish.yml",
-        "file:.github/workflows/release.yml"
-      ],
-      "description": "CI/CD Pipelines layer"
+      "id": "layer:plugin-interface",
+      "name": "Plugin Interface",
+      "description": "The plugin itself: TemperamentPlugin in src/lib.rs (a Plugin and a Performer, exported as temperament.oxp) and the manifest that names it, its interface, its Slint view in the Track tab, and the manual's address.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "config:manifest.json"
+      ]
     },
     {
-      "name": "Documentation",
-      "nodes": [
-        "file:CHANGELOG.md",
-        "file:CONTRIBUTING.md",
-        "file:README.md",
-        "file:docs/manual/src/README.md",
-        "file:docs/manual/src/SUMMARY.md",
-        "file:docs/manual/src/credits.md",
-        "file:docs/manual/src/features.md",
-        "file:docs/manual/src/how-it-works.md",
-        "file:docs/manual/src/install.md",
-        "file:docs/manual/src/requirements.md",
-        "file:docs/manual/src/testing.md",
-        "file:docs/manual/src/use-cases.md",
-        "file:docs/design.md",
-        "file:docs/manual/book.toml"
-      ],
-      "description": "Documentation layer"
+      "id": "layer:temperament-models",
+      "name": "Temperament Models",
+      "description": "The sound's models, all our own code: src/intonation.rs (the stretched, stiff string of the two published papers, the saddle compensated at the 12th fret, the error in cents per fret), src/strings.rs (the four plausible guitars — nylon, steel, electric, bass — with the makers' tensions) and src/true_temperament.rs (Thidell Formula 1's published offsets and open-string tuning).",
+      "nodeIds": [
+        "file:src/intonation.rs",
+        "file:src/strings.rs",
+        "file:src/true_temperament.rs"
+      ]
     },
     {
-      "name": "Plugin Source",
-      "nodes": [
-        "file:CLAUDE.md",
-        "file:manifest.json",
-        "file:.github/dependabot.yml",
-        "file:.github/pull_request_template.md",
-        "file:struct:src/intonation.rs:StringSpec:src/intonation.rs",
-        "file:src/lib.rs:src/lib.rs",
-        "file:src/perform.rs:src/perform.rs",
-        "file:src/section.rs:src/section.rs",
-        "file:src/settings.rs:src/settings.rs",
-        "file:src/strings.rs:src/strings.rs",
-        "file:src/true_temperament.rs:src/true_temperament.rs",
-        "file:tests/contract.rs:tests/contract.rs",
-        "file:tests/suite.json:tests/suite.json"
-      ],
-      "description": "Plugin Source layer"
+      "id": "layer:track-settings-and-section",
+      "name": "Track Settings and Section",
+      "description": "The choice per track: src/settings.rs keeps it in the song's .oxg file beside the score (mode and guitar kind, unknowns read as Off), src/section.rs is the Track tab's Temperament section that sets and hears it, and ui/temperament.slint draws it.",
+      "nodeIds": [
+        "file:src/settings.rs",
+        "file:src/section.rs",
+        "file:ui/temperament.slint"
+      ]
     },
     {
-      "name": "Configuration",
-      "nodes": [
-        "file:Cargo.toml",
-        "file:clippy.toml",
-        "file:deny.toml",
-        "file:rustfmt.toml"
-      ],
-      "description": "Configuration layer"
+      "id": "layer:performing",
+      "name": "Performing",
+      "description": "src/perform.rs: when OxiGuitar gets a song ready to play or export, each fretted note's pitch curve is moved by its string's and fret's offset in whole cents — bends, slides and vibrato keep their shape, open strings and harmonics take the open string's offset, dead notes have none.",
+      "nodeIds": [
+        "file:src/perform.rs"
+      ]
     },
     {
-      "name": "Scripts",
-      "nodes": [
+      "id": "layer:testing",
+      "name": "Testing",
+      "description": "The test runner and the suite's repository pointer: scripts/test-all.py (the same file in every repository), tests/suite.json, and the contract suite that builds the .oxp file, checks it through OxiGuitar's own plugin host and plays a track at each temperament.",
+      "nodeIds": [
+        "file:scripts/test-all.py",
+        "config:tests/suite.json",
+        "file:tests/contract.rs"
+      ]
+    },
+    {
+      "id": "layer:build-and-packaging",
+      "name": "Build and Packaging",
+      "description": "The crate manifest, the toolchain and licence policies, the .oxp packer, and the CI package installer: Cargo.toml, clippy.toml, deny.toml, rustfmt.toml, build-oxp.sh and scripts/apt-install.sh.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:clippy.toml",
+        "config:deny.toml",
+        "config:rustfmt.toml",
         "file:build-oxp.sh",
-        "file:scripts/apt-install.sh",
-        "file:scripts/check-dco.sh",
-        "file:scripts/test-all.py"
-      ],
-      "description": "Scripts layer"
+        "file:scripts/apt-install.sh"
+      ]
     },
     {
-      "name": "UI",
-      "nodes": [
-        "file:ui/temperament.slint:ui/temperament.slint"
-      ],
-      "description": "UI layer"
+      "id": "layer:ci-and-scripts",
+      "name": "CI and Scripts",
+      "description": "The workflows and the update bot: CI (formatting, lint, the test matrix, the Features page check, cargo-deny), the manual build, the release test builds and draft releases, the release publish, and dependabot.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/docs.yml",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "config:.github/dependabot.yml"
+      ]
+    },
+    {
+      "id": "layer:project-docs",
+      "name": "Project Documentation",
+      "description": "The repository's own documents: the README, the changelog, the contributing guide, the agent standing rules, the pull request template, and the design record with every number and decision.",
+      "nodeIds": [
+        "document:README.md",
+        "document:CHANGELOG.md",
+        "document:CONTRIBUTING.md",
+        "document:CLAUDE.md",
+        "document:.github/pull_request_template.md",
+        "document:docs/design.md"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "The mdBook manual and its configuration: what a cent is and why fixed frets can't have pure intervals, how to use it, architecture and strategy, requirements and assumptions, installing, features and their tests, testing and credits.",
+      "nodeIds": [
+        "config:docs/manual/book.toml",
+        "document:docs/manual/src/README.md",
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/requirements.md",
+        "document:docs/manual/src/install.md",
+        "document:docs/manual/src/features.md",
+        "document:docs/manual/src/testing.md",
+        "document:docs/manual/src/credits.md"
+      ]
     }
   ],
   "tour": [
     {
-      "title": "Plugin Overview",
-      "nodeId": "file:README.md",
-      "summary": "OxiGuitar Temperament plugin: just intonation and microtonal temperament support.",
-      "layer": "Documentation"
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with README.md: oxiguitar-temperament is OxiGuitar's temperament plugin — a fretted track plays its notes at the pitches a real guitar, or a neck with True Temperament frets (Thidell Formula 1), would give them (mateusrdp/oxiguitar#294). Only what you hear changes; the score, the tablature and the saved file stay as written. The manual's front page explains what a cent is, why fixed frets can't have pure intervals, and what the three modes play.",
+      "nodeIds": [
+        "document:README.md",
+        "document:docs/manual/src/README.md"
+      ]
     },
     {
-      "title": "Plugin Entry",
-      "nodeId": "file:src/lib.rs",
-      "summary": "Plugin entry point: implements OxiGuitar plugin interface for temperament calculations.",
-      "layer": "Plugin Source"
+      "order": 2,
+      "title": "The Plugin",
+      "description": "src/lib.rs is the whole plugin: TemperamentPlugin implements Plugin (start, performer, ui) and Performer (perform), and export_plugin! generates temperament.oxp's entry points. manifest.json names it — id oxiguitar.temperament, interface 3.0, performs true — and its one view, TemperamentSection at place track for fretted tracks, drawn by ui/temperament.slint.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "config:manifest.json",
+        "file:ui/temperament.slint"
+      ]
     },
     {
-      "title": "Intonation Engine",
-      "nodeId": "file:src/intonation.rs",
-      "summary": "Core intonation math: frequency calculation, ratio lookup, cents conversion.",
-      "layer": "Plugin Source"
+      "order": 3,
+      "title": "The Models",
+      "description": "Three modules of our own code, no other library: src/intonation.rs models the stretched, stiff string (Varieschi and Gower; Anderson and Beausoleil) and sets each saddle back until the 12th fret is an exact octave; src/strings.rs holds the four plausible guitars with the makers' published tensions; src/true_temperament.rs is Thidell Formula 1's published offsets and open-string tuning. docs/design.md has every number and the per-string-per-fret results.",
+      "nodeIds": [
+        "file:src/intonation.rs",
+        "file:src/strings.rs",
+        "file:src/true_temperament.rs",
+        "document:docs/design.md"
+      ]
     },
     {
-      "title": "UI Integration",
-      "nodeId": "file:ui/temperament.slint",
-      "summary": "Slint UI for temperament selection and adjustment.",
-      "layer": "UI"
+      "order": 4,
+      "title": "The Choice, and the Section",
+      "description": "src/settings.rs keeps the choice per track in the song's .oxg file beside the score — mode (off, realistic, formula-1) and guitar kind, whatever can't be read is Off. src/section.rs is the Track tab's Temperament section: it sets the mode and guitar lists, hears mode-chosen and guitar-chosen, and writes the settings back. ui/temperament.slint draws it; a test compiles the file with what the section uses.",
+      "nodeIds": [
+        "file:src/settings.rs",
+        "file:src/section.rs"
+      ]
     },
     {
-      "title": "Configuration",
-      "nodeId": "file:Cargo.toml",
-      "summary": "Plugin dependencies and feature flags.",
-      "layer": "Configuration"
+      "order": 5,
+      "title": "Playing a Track",
+      "description": "src/perform.rs answers Request::Perform: each fretted note's whole pitch curve moves by its string's and fret's offset in whole cents, on top of whatever bend, slide or vibrato it already has. A capo counts as a fret; open strings and natural harmonics take the open string's offset; dead notes have no pitch to move; any other track passes through untouched.",
+      "nodeIds": [
+        "file:src/perform.rs"
+      ]
     },
     {
-      "title": "CI/CD",
-      "nodeId": "file:.github/workflows/ci.yml",
-      "summary": "Build and test automation.",
-      "layer": "CI/CD Pipelines"
+      "order": 6,
+      "title": "The Tests",
+      "description": "tests/contract.rs builds this crate as temperament.oxp, checks it through OxiGuitar's own plugin host, and plays a track at each mode — off changes nothing, Formula 1 moves the G string's notes by the published offsets, realistic goes sharp at the first fret, a Keyboard track is left alone. scripts/test-all.py runs everything with one command and tests the plugin against the newest OxiGuitar release; tests/suite.json is the suite's pointer for this repository.",
+      "nodeIds": [
+        "file:tests/contract.rs",
+        "file:scripts/test-all.py",
+        "config:tests/suite.json"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "From Source to .oxp, and What CI Checks",
+      "description": "Cargo.toml names the dependencies — the SDK, host and test kit by git tag v0.29.0 (its comment still says v0.25.0) — and build-oxp.sh packs the release file: manifest.json first, then the library as plugin.so, then ui/ and assets/. ci.yml checks formatting, lints and docs, runs cargo test and the Features-page check, and runs cargo-deny; release.yml builds the packages and a draft release, and publish.yml tells the package repositories about it.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "file:build-oxp.sh",
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/publish.yml"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "The Manual",
+      "description": "docs/manual/ is the mdBook manual published to GitHub Pages: SUMMARY.md lists the pages, use-cases.md shows where the section is with screenshots, and how-it-works.md explains the architecture and its limits — one finger pressure for every note, slides ignore the frets they pass, whole cents only, four presets, no nut compensation. The docs.yml workflow builds it and publishes it.",
+      "nodeIds": [
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "pipeline:.github/workflows/docs.yml"
+      ]
     }
   ]
 }
