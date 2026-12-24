@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- OxiGuitar 0.29 or later (plugin interface 3.3). See [the OxiGuitar manual](https://mateusrdp.github.io/oxiguitar/).
+- OxiGuitar 1.0 or later. See [the OxiGuitar manual](https://mateusrdp.github.io/oxiguitar/).
 - A sound plugin that plays each string on its own pitch. The MIDI plugin does this.
 - Windows, macOS or Linux.
 
